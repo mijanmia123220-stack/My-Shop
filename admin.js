@@ -1,7 +1,7 @@
 // প্রাথমিক Admin password: ChangeThis123!
 // নিজের পাসওয়ার্ড দিতে নিচের মানটি পরিবর্তন করুন। এই password JavaScript ফাইলে দেখা যায়,
 // তাই এটি প্রকৃত নিরাপত্তা নয়। Production-এ Firebase Authentication/Backend ব্যবহার করুন।
-const ADMIN_PASSWORD = "ChangeThis123!";
+const ADMIN_PASSWORD = "5566";
 
 const adminLoginForm = document.getElementById("adminLoginForm");
 adminLoginForm.addEventListener("submit", (event) => {
@@ -79,7 +79,7 @@ function renderProducts() {
   products.forEach((product) => {
     const row = document.createElement("tr");
     const nameCell = document.createElement("td");
-    nameCell.textContent = `${product.emoji || "🛍️"} ${product.name}`;
+    nameCell.textContent = `${product.photo || "🛍️"} ${product.name}`;
     const priceCell = document.createElement("td");
     priceCell.textContent = `৳${Number(product.price).toLocaleString("en-BD")}`;
     const activeCell = document.createElement("td");

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Mijan Online Shop</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <section class="admin-login" id="adminLogin" aria-labelledby="loginTitle">
+    <form class="login-card" id="adminLoginForm">
+      <div class="login-icon">🔐</div>
+      <h1 id="loginTitle">Admin Login</h1>
+      <p>অ্যাডমিন প্যানেলে ঢুকতে পাসওয়ার্ড দিন।</p>
+      <label for="adminPassword">পাসওয়ার্ড</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin password">
+      <button class="primary" type="submit">লগইন</button>
+      <p id="loginMessage" class="login-error" role="alert"></p>
+      <small>নোট: এটি শুধু প্রাথমিক browser lock; প্রকৃত নিরাপত্তার জন্য server-side authentication দরকার।</small>
+    </form>
+  </section>
+
+  <div id="adminContent" hidden>
+  <header class="topbar">
+    <div>
+      <h1>⚙️ Mijan Shop — Admin</h1>
+      <p>পণ্য ও অর্ডার পরিচালনা</p>
+    </div>
+    <a href="index.html">← দোকানে ফিরে যাও</a>
+  </header>
+
+  <main class="wrap">
+    <div class="notice">
+      <strong>ডেমো সীমাবদ্ধতা:</strong> এই Admin Panel-এর তথ্য একই ব্রাউজারের localStorage-এ থাকে।
+      অন্য ফোন/কম্পিউটার থেকে ব্যবহার বা নিরাপদ লগইনের জন্য পরে সার্ভার ও ডেটাবেস লাগবে।
+      WhatsApp-এ পাঠানো অর্ডার এখানে নিজে থেকে ফিরে আসে না; কাস্টমার এই ব্রাউজারের দোকান থেকে
+      অর্ডার সাবমিট করলে শুধু সেই স্থানীয় রেকর্ড দেখা যাবে।
+    </div>
+
+    <section class="stats">
+      <article><span>মোট পণ্য</span><strong id="productCount">0</strong></article>
+      <article><span>সংরক্ষিত অর্ডার</span><strong id="orderCount">0</strong></article>
+      <article><span>নতুন অর্ডার</span><strong id="newOrderCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <label>পণ্যের নাম
+            <input id="productName" type="text" maxlength="80" required placeholder="যেমন: টি-শার্ট">
+          </label>
+          <label>দাম (টাকা)
+            <input id="productPrice" type="number" min="1" step="1" required placeholder="450">
+          </label>
+          <label>ইমোজি (ছবি না থাকলে)
+            <input id="productEmoji" type="text" maxlength="8" value="🛍️">
+          </label>
+          <label>ছবির URL (ঐচ্ছিক)
+            <input id="productImage" type="url" placeholder="https://example.com/photo.jpg">
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit" id="saveButton">পণ্য সংরক্ষণ করুন</button>
+          <button class="muted" type="button" id="cancelEdit" hidden>এডিট বাতিল</button>
+        </div>
+        <p id="productMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>পণ্যের তালিকা</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>পণ্য</th><th>দাম</th><th>অবস্থা</th><th>কাজ</th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="orders-heading">
+        <h2>কাস্টমারের অর্ডার</h2>
+        <button class="danger" type="button" id="clearOrders">সব অর্ডার মুছুন</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>অর্ডার</th><th>কাস্টমার</th><th>পণ্য ও মোট</th><th>পেমেন্ট</th><th>স্ট্যাটাস</th><th>কাজ</th></tr></thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+      <p id="orderMessage" class="message" role="status"></p>
+    </section>
+  </main>
+  </div>
+</body>
+</html>

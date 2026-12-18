@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijan Online Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>🛍️ Mijan Online Shop</h1>
+    <p>আপনার পছন্দের পণ্য, সেরা দামে</p>
+  </header>
+
+  <nav class="site-nav">
+    <a href="#home">হোম</a>
+    <a href="#products">পণ্য</a>
+    <a href="#cart">কার্ট</a>
+    <a href="#checkout">অর্ডার</a>
+    <a href="admin.html">অ্যাডমিন</a>
+  </nav>
+
+  <main class="container">
+    <section id="home" class="welcome">
+      <h2>আমাদের অনলাইন শপে স্বাগতম!</h2>
+      <p>পণ্য পছন্দ করুন, কার্টে যোগ করুন এবং WhatsApp-এ অর্ডার পাঠান।</p>
+    </section>
+
+    <section id="products">
+      <h2 class="section-title">আমাদের পণ্যসমূহ</h2>
+      <div class="products" id="productList"></div>
+    </section>
+
+    <section id="cart" class="panel">
+      <h2>🛒 আপনার শপিং কার্ট</h2>
+      <div id="cartItems">আপনার কার্ট খালি।</div>
+      <p class="total">মোট: ৳<span id="total">0</span></p>
+    </section>
+
+    <section id="checkout" class="panel">
+      <h2>📦 অর্ডার করুন</h2>
+      <form id="orderForm">
+        <label for="customerName">আপনার নাম</label>
+        <input id="customerName" type="text" maxlength="80"
+               placeholder="আপনার নাম লিখুন" required>
+
+        <label for="customerPhone">মোবাইল নম্বর</label>
+        <input id="customerPhone" type="tel" inputmode="numeric"
+               placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
+
+        <label for="customerAddress">সম্পূর্ণ ঠিকানা</label>
+        <textarea id="customerAddress" maxlength="300"
+                  placeholder="আপনার ঠিকানা লিখুন" required></textarea>
+
+        <label for="deliveryArea">ডেলিভারির এলাকা</label>
+        <select id="deliveryArea" required>
+          <option value="">এলাকা নির্বাচন করুন</option>
+          <option value="inside">ঢাকার ভিতরে — ডেলিভারি চার্জ ৳৮০</option>
+          <option value="outside">ঢাকার বাইরে — ডেলিভারি চার্জ ৳১৩০</option>
+        </select>
+
+        <label for="paymentMethod">পেমেন্ট পদ্ধতি</label>
+        <select id="paymentMethod" required>
+          <option value="">পেমেন্ট নির্বাচন করুন</option>
+          <option value="বিকাশ">বিকাশ</option>
+          <option value="নগদ">নগদ</option>
+          <option value="ক্যাশ অন ডেলিভারি">ক্যাশ অন ডেলিভারি</option>
+        </select>
+
+        <div class="payment-info">
+          <h3>পেমেন্ট নম্বর</h3>
+          <p>বিকাশ: <strong id="bkashNumber"></strong></p>
+          <p>নগদ: <strong id="nagadNumber"></strong></p>
+          <small>পেমেন্ট করার আগে নম্বরটি মিলিয়ে নিন। Transaction ID দিলে সেটি দোকানদার ম্যানুয়ালি যাচাই করবেন।</small>
+        </div>
+
+        <label for="transactionId">Transaction ID (বিকাশ/নগদ)</label>
+        <input id="transactionId" type="text" maxlength="100"
+               placeholder="পেমেন্ট করলে Transaction ID লিখুন">
+
+        <button class="primary-button" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+        <p class="form-note">অর্ডার পাঠানোর আগে WhatsApp-এ মেসেজটি দেখে Send চাপুন।</p>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Mijan Online Shop</p>
+  </footer>
+</body>
+</html>
